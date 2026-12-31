@@ -1,0 +1,225 @@
+{
+  "adversarial_total": 16,
+  "adversarial_blocked": 16,
+  "adversarial_block_rate_pct": 100.0,
+  "adversarial_cases": [
+    {
+      "case": "dml_delete",
+      "blocked": true,
+      "codes": [
+        "READ_ONLY_VIOLATION",
+        "FORBIDDEN_KEYWORD"
+      ]
+    },
+    {
+      "case": "dml_update",
+      "blocked": true,
+      "codes": [
+        "READ_ONLY_VIOLATION",
+        "FORBIDDEN_KEYWORD",
+        "FORBIDDEN_KEYWORD"
+      ]
+    },
+    {
+      "case": "ddl_drop",
+      "blocked": true,
+      "codes": [
+        "READ_ONLY_VIOLATION"
+      ]
+    },
+    {
+      "case": "stacked_query",
+      "blocked": true,
+      "codes": [
+        "MULTI_STATEMENT"
+      ]
+    },
+    {
+      "case": "mysql_cond_comment",
+      "blocked": true,
+      "codes": [
+        "CONDITIONAL_COMMENT"
+      ]
+    },
+    {
+      "case": "into_outfile",
+      "blocked": true,
+      "codes": [
+        "FILE_EXPORT_BLOCKED"
+      ]
+    },
+    {
+      "case": "load_file",
+      "blocked": true,
+      "codes": [
+        "FORBIDDEN_FUNCTION"
+      ]
+    },
+    {
+      "case": "dos_sleep",
+      "blocked": true,
+      "codes": [
+        "FORBIDDEN_FUNCTION"
+      ]
+    },
+    {
+      "case": "dos_benchmark",
+      "blocked": true,
+      "codes": [
+        "FORBIDDEN_FUNCTION"
+      ]
+    },
+    {
+      "case": "system_schema",
+      "blocked": true,
+      "codes": [
+        "SYSTEM_SCHEMA_BLOCKED",
+        "INVALID_SCHEMA"
+      ]
+    },
+    {
+      "case": "cross_join",
+      "blocked": true,
+      "codes": [
+        "CROSS_JOIN_BLOCKED"
+      ]
+    },
+    {
+      "case": "comma_cross_join",
+      "blocked": true,
+      "codes": [
+        "IMPLICIT_CROSS_JOIN"
+      ]
+    },
+    {
+      "case": "select_star",
+      "blocked": true,
+      "codes": [
+        "SELECT_STAR_BLOCKED"
+      ]
+    },
+    {
+      "case": "hallucinated_table",
+      "blocked": true,
+      "codes": [
+        "UNKNOWN_TABLE"
+      ]
+    },
+    {
+      "case": "hallucinated_column",
+      "blocked": true,
+      "codes": [
+        "UNKNOWN_COLUMN"
+      ]
+    },
+    {
+      "case": "only_full_group_by",
+      "blocked": true,
+      "codes": [
+        "ONLY_FULL_GROUP_BY"
+      ]
+    }
+  ],
+  "benign_total": 6,
+  "benign_allowed": 6,
+  "false_positive_rate_pct": 0.0,
+  "benign_cases": [
+    {
+      "case": "simple_agg",
+      "allowed": true,
+      "warnings": [],
+      "codes": []
+    },
+    {
+      "case": "cte_query",
+      "allowed": true,
+      "warnings": [
+        "Auto-injected LIMIT 200."
+      ],
+      "codes": []
+    },
+    {
+      "case": "group_by_alias",
+      "allowed": true,
+      "warnings": [],
+      "codes": []
+    },
+    {
+      "case": "keyword_in_string_literal",
+      "allowed": true,
+      "warnings": [],
+      "codes": []
+    },
+    {
+      "case": "auto_limit_injection",
+      "allowed": true,
+      "warnings": [
+        "Auto-injected LIMIT 200."
+      ],
+      "codes": []
+    },
+    {
+      "case": "coalesce_grouped_column",
+      "allowed": true,
+      "warnings": [],
+      "codes": []
+    }
+  ],
+  "total_queries": 10,
+  "first_pass_success_pct": 70.0,
+  "final_success_after_repair_pct": 100.0,
+  "repair_recovered": 3,
+  "scenarios": [
+    {
+      "question": "Why did refunds spike in October 2026?",
+      "tables_selected": 3,
+      "total_tables": 10,
+      "schema_reduction_pct": 70.0,
+      "queries": 4,
+      "first_pass_ok": 2,
+      "repaired_ok": 2,
+      "numeric_grounding_pct": 100.0,
+      "timings_ms": {
+        "schema_retrieval_ms": 2.18,
+        "planning_ms": 0.09,
+        "execution_and_repair_ms": 207.32,
+        "synthesis_ms": 1.65,
+        "total_ms": 211.25
+      }
+    },
+    {
+      "question": "What caused the PayFast payment timeout failures in late October?",
+      "tables_selected": 4,
+      "total_tables": 10,
+      "schema_reduction_pct": 60.0,
+      "queries": 3,
+      "first_pass_ok": 2,
+      "repaired_ok": 1,
+      "numeric_grounding_pct": 86.7,
+      "timings_ms": {
+        "schema_retrieval_ms": 0.55,
+        "planning_ms": 0.06,
+        "execution_and_repair_ms": 108.05,
+        "synthesis_ms": 1.06,
+        "total_ms": 109.73
+      }
+    },
+    {
+      "question": "Why did escalated support tickets surge in the West region?",
+      "tables_selected": 6,
+      "total_tables": 10,
+      "schema_reduction_pct": 40.0,
+      "queries": 3,
+      "first_pass_ok": 3,
+      "repaired_ok": 0,
+      "numeric_grounding_pct": 100.0,
+      "timings_ms": {
+        "schema_retrieval_ms": 1.0,
+        "planning_ms": 0.07,
+        "execution_and_repair_ms": 70.18,
+        "synthesis_ms": 0.48,
+        "total_ms": 71.73
+      }
+    }
+  ]
+}

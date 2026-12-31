@@ -1,0 +1,53 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "QueryGuard: Investigate Refunds (Mock LLM)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "queryguard.cli",
+      "args": [
+        "investigate",
+        "Why did refunds spike in October 2026?"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src",
+        "QG_DB_BACKEND": "sqlite",
+        "QG_LLM_PROVIDER": "mock"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "QueryGuard: Evaluation Harness",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "queryguard.eval_harness",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "QueryGuard: FastAPI Server",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["queryguard.api:app", "--reload", "--port", "8000"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "QueryGuard: Pytest Suite",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-v"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "console": "integratedTerminal"
+    }
+  ]
+}

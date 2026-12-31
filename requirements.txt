@@ -1,0 +1,15 @@
+mysql-connector-python>=8.0
+networkx>=3.2
+numpy>=1.26
+openai>=1.40
+pandas>=2.2
+pydantic>=2.7
+python-dotenv>=1.0
+rich>=13.7
+sqlparse>=0.5
+typer>=0.12
+fastapi>=0.115
+uvicorn>=0.30
+matplotlib>=3.8
+Faker>=25.0
+pytest>=8.0

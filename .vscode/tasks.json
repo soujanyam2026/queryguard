@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Seed Local Demo Database",
+      "type": "shell",
+      "command": "python",
+      "args": ["data/seed.py", "--backend", "sqlite"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Tests (pytest)",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "pytest", "-v"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Evaluation Harness",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "queryguard.eval_harness"],
+      "options": {
+        "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start MySQL 8 (Docker)",
+      "type": "shell",
+      "command": "docker",
+      "args": ["compose", "up", "-d"],
+      "problemMatcher": []
+    }
+  ]
+}
