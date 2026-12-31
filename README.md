@@ -46,7 +46,7 @@ Works immediately without installing Docker or MySQL by using the exact mirrored
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/<your-username>/queryguard.git
+git clone https://github.com/soujanyam2026/queryguard.git
 cd queryguard
 
 python -m venv .venv
